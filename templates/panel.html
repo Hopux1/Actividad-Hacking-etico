@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de registros</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0b1220; color:#e5e7eb; margin:0;}
+    .wrap { max-width: 1120px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.5rem; margin-bottom: .5rem; }
+    table { width: 100%; border-collapse: collapse; background:#0f172a; border-radius: 12px; overflow: hidden; }
+    th, td { border-bottom: 1px solid #1f2937; padding: .6rem .5rem; font-size: .92rem; vertical-align: top; }
+    th { background:#111827; text-align: left; position: sticky; top:0; }
+    tr:hover td { background:#0b132b; }
+    .muted { color:#9ca3af; }
+    .tag { background:#1f2937; padding:.2rem .5rem; border-radius:8px; font-size:.8rem;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Registros capturados (solo admin)</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Email</th>
+          <th>Navegador</th>
+          <th>UA (crudo)</th>
+          <th>OS/Dispositivo</th>
+          <th>IP</th>
+          <th>Cookie</th>
+          <th>Pantalla / Zona / Idioma</th>
+          <th>Geoloc (opt-in)</th>
+          <th>Fecha (UTC)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r[0] }}</td>
+          <td>{{ r[1] }}</td>
+          <td><span class="tag">{{ r[3] }} {{ r[4] }}</span></td>
+          <td class="muted">{{ r[2] }}</td>
+          <td>{{ r[5] }} / {{ r[6] }}</td>
+          <td>{{ r[7] }}</td>
+          <td class="muted">{{ r[8] }}</td>
+          <td>{{ r[9] }}<br><span class="muted">{{ r[10] }} / {{ r[11] }}</span></td>
+          <td>{% if r[12] and r[13] %}{{ r[12] }}, {{ r[13] }}{% else %}<span class="muted">—</span>{% endif %}</td>
+          <td>{{ r[14] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
